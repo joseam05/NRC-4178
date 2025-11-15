@@ -277,18 +277,60 @@ header {
   margin-top: 1rem;
 }
 
-/* ---------- FOOTER ---------- */
-footer {
-  padding: 1.5rem 0;
-  background: rgba(15, 23, 42, 0.9);
-  text-align: center;
-  color: var(--text-muted);
+/* FOOTER */
+.footer {
+  background: #0a0a0a;
+  color: #fff;
+  padding: 40px 20px;
+  margin-top: 60px;
 }
 
-.footer-links {
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
   display: flex;
-  justify-content: center;
-  gap: 1rem;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  text-align: left;
+}
+
+.footer-logo {
+  width: 80px;
+  margin-bottom: 10px;
+}
+
+.footer-links h4,
+.footer-social h4 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.footer-links a,
+.footer-social a {
+  display: block;
+  color: #cfcfcf;
+  margin-bottom: 6px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer-links a:hover {
+  color: #66b3ff;
+}
+
+.social-icon {
+  width: 32px;
+  height: 32px;
+  margin-right: 10px;
+  transition: transform 0.3s;
+}
+
+.social-icon:hover {
+  transform: scale(1.15);
 }
 
 /* ---------- RESPONSIVE ---------- */
