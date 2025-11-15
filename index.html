@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduPro – Plataforma de Cursos Online</title>
+
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Archivo CSS -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="page">
+      <!-- NAVBAR -->
+      <header>
+        <div class="container">
+          <nav class="nav">
+            <a href="#inicio" class="logo">
+              <div class="logo-mark">EP</div>
+              <div class="logo-text">EduPro</div>
+            </a>
+
+            <div class="nav-links" id="nav-links">
+              <a href="#inicio">Inicio</a>
+              <a href="#cursos">Cursos</a>
+              <a href="#como-funciona">Cómo funciona</a>
+              <a href="#seguimiento">Seguimiento</a>
+              <a href="#opiniones">Opiniones</a>
+            </div>
+
+            <div class="nav-cta">
+              <a href="#" class="btn btn-outline">Ingresar</a>
+              <a href="#" class="btn btn-primary">Empieza gratis</a>
+            </div>
+
+            <button class="nav-toggle" id="nav-toggle">
+              <span></span>
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <!-- HERO -->
+      <section id="inicio" class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="badge">
+                <span class="badge-dot"></span>
+                Plataforma de cursos online
+              </div>
+
+              <h1 class="hero-title">
+                Transforma tu futuro<br />
+                con <span class="highlight">aprendizaje en línea</span>
+              </h1>
+
+              <p class="hero-subtitle">
+                EduPro es una plataforma de cursos online moderna que te permite
+                aprender a tu ritmo, seguir tu progreso y mantenerte motivado
+                con notificaciones.
+              </p>
+
+              <div class="hero-cta">
+                <a href="#cursos" class="btn btn-primary">Empieza a aprender</a>
+                <a href="#cursos" class="btn btn-outline">Explorar cursos</a>
+              </div>
+            </div>
+
+            <aside class="hero-card">
+              <div class="hero-card-header">
+                <div>
+                  <div class="hero-card-title">Mis cursos activos</div>
+                  <div class="hero-card-sub">Retoma donde lo dejaste</div>
+                </div>
+                <span class="hero-card-pill">Progreso</span>
+              </div>
+
+              <div class="hero-card-list">
+                <div class="course-item">
+                  <div class="course-icon">UX</div>
+                  <div class="course-info">
+                    <div class="course-title">Diseño UX Básico</div>
+                    <div class="course-meta">
+                      <span>45% completado</span>
+                      <span>2h restantes</span>
+                    </div>
+                    <div class="progress-bar">
+                      <div class="progress-fill" style="width: 45%"></div>
+                    </div>
+                  </div>
+                  <button class="course-btn">Continuar</button>
+                </div>
+
+                <div class="course-item">
+                  <div class="course-icon">JS</div>
+                  <div class="course-info">
+                    <div class="course-title">JavaScript Inicial</div>
+                    <div class="course-meta">
+                      <span>72% completado</span>
+                      <span>45m</span>
+                    </div>
+                    <div class="progress-bar">
+                      <div class="progress-fill" style="width: 72%"></div>
+                    </div>
+                  </div>
+                  <button class="course-btn">Continuar</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- CURSOS -->
+      <section id="cursos">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-eyebrow">Explora</p>
+            <h2 class="section-title">Cursos destacados</h2>
+            <p class="section-subtitle">
+              Aprende nuevas habilidades organizadas por categorías.
+            </p>
+          </header>
+
+          <div class="courses-grid">
+            <article class="course-card">
+              <div class="course-label">Diseño</div>
+              <h3 class="course-card-title">UX desde cero</h3>
+              <p class="course-card-meta">
+                Aprende fundamentos, patrones y heurísticas.
+              </p>
+              <div class="course-tags">
+                <span class="tag">Principiante</span>
+                <span class="tag">8h</span>
+              </div>
+              <div class="course-card-footer">
+                <span>4.8 ★</span>
+                <button class="btn btn-secondary">Ver más</button>
+              </div>
+            </article>
+
+            <article class="course-card">
+              <div class="course-label">Programación</div>
+              <h3 class="course-card-title">Python desde cero</h3>
+              <p class="course-card-meta">
+                Construye tu lógica con ejercicios guiados.
+              </p>
+              <div class="course-tags">
+                <span class="tag">Principiante</span>
+                <span class="tag">12h</span>
+              </div>
+              <div class="course-card-footer">
+                <span>4.7 ★</span>
+                <button class="btn btn-secondary">Ver más</button>
+              </div>
+            </article>
+
+            <article class="course-card">
+              <div class="course-label">Habilidades</div>
+              <h3 class="course-card-title">Comunicación digital</h3>
+              <p class="course-card-meta">
+                Mejora tu comunicación escrita y oral.
+              </p>
+              <div class="course-tags">
+                <span class="tag">Intermedio</span>
+                <span class="tag">6h</span>
+              </div>
+              <div class="course-card-footer">
+                <span>4.9 ★</span>
+                <button class="btn btn-secondary">Ver más</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer>
+        <div class="container footer-row">
+          <div>© <span id="year"></span> EduPro.</div>
+          <div class="footer-links">
+            <a href="#">Privacidad</a>
+            <a href="#">Términos</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const navToggle = document.getElementById("nav-toggle");
+      const navLinks = document.getElementById("nav-links");
+
+      navToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("show");
+      });
+    </script>
+  </body>
+</html>
