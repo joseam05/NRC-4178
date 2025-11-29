@@ -76,20 +76,31 @@ header {
   font-weight: 700;
 }
 
-.nav-links {
+/* El menú de navegación principal para desktop */
+.Menu-Horizontal {
   display: flex;
   gap: 1.5rem;
 }
 
-.nav-links a {
+.Menu-Horizontal a {
   color: var(--text-muted);
 }
 
-.nav-links a:hover {
+.Menu-Horizontal a:hover {
   color: #fff;
 }
 
-/* Mobile button */
+/* BOTÓN HAMBURGUESA (ESCONDE EN DESKTOP) */
+.menu-toggle {
+  display: none; /* Oculto por defecto */
+  font-size: 2rem; /* Tamaño del ícono hamburguesa */
+  background: none; /* Sin fondo */
+  border: none; /* Sin bordes */
+  cursor: pointer; /* Manito al pasar el mouse */
+  color: var(--text-main);
+}
+
+/* BOTÓN DE TOGGLE ANTIGUO (mantengo por si acaso, pero debería estar eliminado) */
 .nav-toggle {
   display: none;
   width: 32px;
@@ -177,6 +188,13 @@ header {
   backdrop-filter: blur(30px);
 }
 
+.hero-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
 .hero-card-title {
   font-size: 0.95rem;
   font-weight: 600;
@@ -216,6 +234,22 @@ header {
   color: #fff;
 }
 
+.course-info {
+  flex-grow: 1;
+}
+
+.course-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.course-meta {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 0.5rem;
+}
+
 .course-btn {
   background: var(--secondary-green);
   border: none;
@@ -240,6 +274,10 @@ header {
 }
 
 /* ---------- SECCIONES ---------- */
+section {
+  padding: 3rem 0;
+}
+
 .section-header {
   text-align: center;
   margin-bottom: 2rem;
@@ -269,12 +307,69 @@ header {
   border-radius: var(--radius-xl);
   border: 1px solid rgba(148, 163, 184, 0.4);
   backdrop-filter: blur(26px);
+  display: flex;
+  flex-direction: column;
+}
+
+.course-label {
+  background: rgba(99, 102, 241, 0.2);
+  color: #a5b4fc;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.7rem;
+  border-radius: 999px;
+  align-self: flex-start;
+  margin-bottom: 0.5rem;
+}
+
+.course-card-title {
+  font-size: 1.2rem;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.course-card-meta {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  flex-grow: 1;
+  margin-bottom: 1rem;
+}
+
+.course-tags {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.tag {
+  background: rgba(100, 100, 100, 0.2);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
 }
 
 .course-card-footer {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   margin-top: 1rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.course-card-footer span {
+  font-weight: 600;
+  color: #ffc107; /* Color para las estrellas/rating */
+}
+
+.btn-secondary {
+  background: rgba(148, 163, 184, 0.2);
+  color: var(--text-main);
+  border: 1px solid var(--text-muted);
+}
+
+.btn-secondary:hover {
+  background: rgba(148, 163, 184, 0.3);
 }
 
 /* FOOTER */
@@ -322,10 +417,23 @@ header {
   color: #66b3ff;
 }
 
+.footer-social {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-social h4 {
+  margin-bottom: 15px;
+}
+
+.footer-social div {
+  display: flex;
+  gap: 10px;
+}
+
 .social-icon {
   width: 32px;
   height: 32px;
-  margin-right: 10px;
   transition: transform 0.3s;
 }
 
@@ -340,26 +448,95 @@ header {
     grid-template-columns: 1fr;
   }
 
+  /* Ocultar los botones CTA en móvil */
   .nav-cta {
     display: none;
   }
 
-  .nav-toggle {
-    display: flex;
+  /* Mostrar el botón de hamburguesa y ocultar el toggle antiguo */
+  .menu-toggle {
+    display: block;
+    order: 2; /* Asegura el orden correcto en el flexbox 'nav' */
+    color: #fff;
   }
 
-  .nav-links {
+  .nav-toggle {
+    display: none;
+  }
+
+  /* Ocultamos el Menú Horizontal por defecto en móvil */
+  .Menu-Horizontal {
     display: none;
     flex-direction: column;
-    padding: 1rem;
+    padding: 1rem 1.5rem;
     background: rgba(15, 23, 42, 0.95);
-    border-radius: 16px;
+    border-radius: 0 0 16px 16px;
     position: absolute;
     top: 70px;
-    right: 1.5rem;
+    left: 0;
+    right: 0;
+    width: 100%;
+    /* Sombra opcional */
+    box-shadow: var(--shadow-soft);
   }
 
-  .nav-links.show {
+  /* ESTADO ACTIVO: Mostrar menÃº al activar la clase (via JS) */
+  .Menu-Horizontal.active {
     display: flex;
+  }
+
+  /* Estilos para los enlaces dentro del menú desplegado */
+  .Menu-Horizontal a {
+    padding: 0.8rem 0;
+    width: 100%;
+    color: var(--text-main);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    /* Asegura que no haya padding derecho/izquierdo que lo desalinee */
+    margin: 0;
+  }
+
+  .Menu-Horizontal a:last-child {
+    border-bottom: none;
+  }
+
+  /* Ajuste del Hero para centrar */
+  .hero-title,
+  .hero-subtitle {
+    text-align: center;
+  }
+
+  .hero-cta {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .hero-grid > div:first-child {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .badge {
+    align-self: center;
+  }
+
+  /* Footer en móvil */
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  .footer-brand,
+  .footer-links,
+  .footer-social {
+    width: 100%;
+    text-align: center;
+  }
+
+  .footer-social div {
+    justify-content: center;
   }
 }
